@@ -176,9 +176,19 @@ ls -l package/feeds/*/sing-box
 readlink -f package/feeds/small/sing-box
 grep '^PKG_UPSTREAM_VERSION' feeds/small/sing-box/Makefile
 
-# 放宽 HomeProxy 对 sing-box 的修订号要求
-sed -i 's/sing-box (>=1.15.0_alpha13-r2)/sing-box (>=1.15.0_alpha13)/' \
-    feeds/small/luci-app-homeproxy/Makefile
+# 长期兼容：取消 HomeProxy 对 sing-box 的最低版本号限制
+HOME_PROXY_MK="feeds/small/luci-app-homeproxy/Makefile"
+
+if grep -q '^LUCI_EXTRA_DEPENDS:=' "$HOME_PROXY_MK"; then
+    sed -i -E '/^LUCI_EXTRA_DEPENDS:=/ s/sing-box \(>= *[^)]*\)/sing-box/' \
+        "$HOME_PROXY_MK"
+else
+    echo "ERROR: HomeProxy LUCI_EXTRA_DEPENDS not found!"
+    exit 1
+fi
+
+echo "===== HomeProxy sing-box dependency ====="
+grep '^LUCI_EXTRA_DEPENDS:=' "$HOME_PROXY_MK"
 
 echo "===== HomeProxy sing-box 依赖检查 ====="
 grep 'LUCI_EXTRA_DEPENDS' \
