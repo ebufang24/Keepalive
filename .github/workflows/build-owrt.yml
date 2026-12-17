@@ -130,12 +130,12 @@ jobs:
         df -hT
     # 回退历史版本
     - name: Restore LEDE
-      if: false
+      #if: false
       working-directory: openwrt
       run: |
         set -e
         git fetch --no-tags --unshallow origin
-        git reset --hard 80122fe
+        git reset --hard ba564f9
         git log -1 --oneline
 
     # 加载自定义 feed 配置
@@ -414,12 +414,12 @@ jobs:
         df -hT
     # 回退历史版本
     - name: Restore LEDE
-      if: false
+      #if: false
       working-directory: openwrt
       run: |
         set -e
         git fetch --no-tags --unshallow origin
-        git reset --hard 80122fe
+        git reset --hard ba564f9
         git log -1 --oneline
 
     # 加载自定义 feed 配置
